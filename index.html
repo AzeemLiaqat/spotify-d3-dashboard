@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Music Analytics Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">D3.js v7 Interactive Dashboard</p>
+        <h1>Spotify Music Analytics</h1>
+        <p class="hero-copy">
+          Explore track popularity, genre structure, and listening features with linked views,
+          filtering, tooltips, and reconfigurable chart controls.
+        </p>
+      </div>
+      <div class="hero-badge">
+        <span>Dataset</span>
+        <strong>Spotify Tracks CSV</strong>
+        <small>More than 1,000 rows</small>
+      </div>
+    </header>
+
+    <section class="controls-card">
+      <div class="control-group">
+        <label for="genreFilter">Genre filter</label>
+        <select id="genreFilter"></select>
+      </div>
+      <div class="control-group">
+        <label for="artistFilter">Artist filter</label>
+        <select id="artistFilter"></select>
+      </div>
+      <div class="control-group">
+        <label for="sortToggle">Popularity sort</label>
+        <button id="sortToggle" type="button">Sort: Descending</button>
+      </div>
+      <div class="control-group">
+        <label for="scatterX">Scatter X axis</label>
+        <select id="scatterX"></select>
+      </div>
+      <div class="control-group">
+        <label for="scatterY">Scatter Y axis</label>
+        <select id="scatterY"></select>
+      </div>
+      <div class="control-group reset-group">
+        <label>&nbsp;</label>
+        <button id="resetButton" type="button">Reset selections</button>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Aggregated summary cards">
+      <article class="summary-card">
+        <span>Total tracks</span>
+        <strong id="totalTracks">0</strong>
+      </article>
+      <article class="summary-card">
+        <span>Unique genres</span>
+        <strong id="uniqueGenres">0</strong>
+      </article>
+      <article class="summary-card">
+        <span>Average popularity</span>
+        <strong id="averagePopularity">0.0</strong>
+      </article>
+      <article class="summary-card">
+        <span>Average energy</span>
+        <strong id="averageEnergy">0.0</strong>
+      </article>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Average Popularity by Genre</h2>
+            <p>Click a bar to select a genre. Hover to cross-highlight related tracks.</p>
+          </div>
+          <span class="panel-note">Abstract view</span>
+        </div>
+        <div class="chart-frame">
+          <svg id="barChart" role="img" aria-label="Average popularity by genre chart"></svg>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Danceability vs. Popularity</h2>
+            <p>Point size shows energy; color shows popularity range.</p>
+          </div>
+          <span class="panel-note">Encoded view</span>
+        </div>
+        <div class="chart-frame chart-frame-scatter">
+          <svg id="scatterPlot" role="img" aria-label="Scatter plot of audio features"></svg>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Genre Distribution</h2>
+            <p>Selection and filters update the donut chart in real time.</p>
+          </div>
+          <span class="panel-note">Connected view</span>
+        </div>
+        <div class="chart-frame chart-frame-donut">
+          <svg id="donutChart" role="img" aria-label="Genre distribution donut chart"></svg>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      Built with SVG, D3 scales, axes, transitions, and coordinated state-driven interactions.
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
